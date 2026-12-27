@@ -1,8 +1,17 @@
 from alpaca.trading.client import TradingClient
 import os
+from dotenv import load_dotenv
 
-api_key = os.getenv("ALPACA_API_KEY") or "PKPKXJ7PJ2GGVX2E65E3HBSBNN"
-api_secret = os.getenv("ALPACA_API_SECRET") or "3t8e2S4XhgH399wgVEmog53FcMkzfi64FKdUBpvRtfNo"
+load_dotenv()
+
+api_key = os.getenv("ALPACA_API_KEY")
+api_secret = os.getenv("ALPACA_API_SECRET")
+
+if not api_key or not api_secret:
+    raise SystemExit(
+        "Missing ALPACA_API_KEY or ALPACA_API_SECRET. "
+        "Set them in the local .env file or process environment."
+    )
 
 try:
     client = TradingClient(api_key, api_secret, paper=True)
